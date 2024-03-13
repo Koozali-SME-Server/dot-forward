@@ -1,5 +1,5 @@
 # $Id: dot-forward.spec,v 1.1 2016/02/04 18:20:05 vip-ire Exp $
-
+%global debug_package %{nil}
 #
 # RPM spec file for Dan Bernstein's dot-forward package
 #
@@ -9,7 +9,7 @@ Summary: dot-forward reads sendmail's .forward files under qmail
 %define name dot-forward
 Name: %{name}
 %define version 0.71
-%define release 4
+%define release 5
 Version: %{version}
 Release: %{release}%{?dist}
 License: Daniel J. Bernstein
@@ -35,6 +35,9 @@ file delivery attempts, and defers delivery to give you a chance to
 set up a .qmail file.)
 
 %changelog
+* Wed Mar 13 2024 Jean-Philippe Pialasse <jpp@koozali.org> 0.71-5.sme
+- fix empty debugsource filelist prevents build [SME: 12504]
+
 * Fri Jul 14 2023 BogusDateBot
 - Eliminated rpmbuild "bogus date" warnings due to inconsistent weekday,
   by assuming the date is correct and changing the weekday.
@@ -75,8 +78,8 @@ set up a .qmail file.)
 mkdir -p ./root/var/qmail
 
 %build
-echo gcc --include /usr/include/errno.h > conf-cc
-make
+echo gcc -g --include /usr/include/errno.h > conf-cc
+make 
 
 %install
 make setup
